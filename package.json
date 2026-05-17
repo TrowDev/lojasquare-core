@@ -1,19 +1,19 @@
 {
     "name": "@lojasquare/core",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Core library for LojaSquare frontends - business logic, API services, and utilities",
-    "main": "./src/index.ts",
-    "types": "./src/index.ts",
-    "exports": {
-        ".": "./src/index.ts",
-        "./models": "./src/lib/models/index.ts",
-        "./facades": "./src/lib/facades/index.ts",
-        "./utils": "./src/lib/utils/index.ts"
-    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
     "scripts": {
+        "build": "tsc -p tsconfig.json && node scripts/flatten-entry.js",
+        "prepack": "npm run build",
         "test": "jest",
         "test:watch": "jest --watch",
-        "test:coverage": "jest --coverage"
+        "test:coverage": "jest --coverage",
+        "deploy": "npm run build && npm publish --access public"
     },
     "keywords": [
         "lojasquare",
@@ -144,6 +144,7 @@
         "jsesc": "^3.1.0",
         "json-parse-even-better-errors": "^2.3.1",
         "json5": "^2.2.3",
+        "jwt-decode": "^4.0.0",
         "leven": "^3.1.0",
         "lines-and-columns": "^1.2.4",
         "locate-path": "^5.0.0",
@@ -187,7 +188,7 @@
         "require-directory": "^2.1.1",
         "resolve-cwd": "^3.0.0",
         "resolve-from": "^5.0.0",
-        "rxjs": "^7.8.2",
+        "rxjs": ">=7.0.0",
         "semver": "^6.3.1",
         "shebang-command": "^2.0.0",
         "shebang-regex": "^3.0.0",

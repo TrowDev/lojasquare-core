@@ -35,4 +35,3 @@ export * from './lib/utils';
 // Adapters (for advanced usage)
 export { extractErrorMessage, HttpAdapter } from './lib/adapters/http-adapter';
 export { BrowserStorageAdapter, getStorageAdapter, MemoryStorageAdapter, setStorageAdapter, StorageAdapter } from './lib/adapters/storage-adapter';
-
