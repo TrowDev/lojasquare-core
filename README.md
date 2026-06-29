@@ -19,6 +19,11 @@ Core library for LojaSquare frontends — business logic, API services, and util
 
 ---
 
+## FAQ
+// TO BE DONE
+
+---
+
 ## Visão Geral
 
 A biblioteca `@lojasquare/core` centraliza toda a lógica de negócio, chamadas de API e utilitários para aplicações LojaSquare. Foi projetada para ser agnóstica de framework e reutilizável em diferentes frontends (Angular, React, Vue).

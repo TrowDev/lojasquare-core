@@ -185,8 +185,9 @@ export async function loadSiteInfo(
     if (site) {
 
         // Fix border color if needed
-        if (site?.detalhes?.corTemplate?.['fundo']?.corBorda === '#f5f5f5') {
-            site.detalhes.corTemplate['fundo'].corBorda = '#000';
+        const corBorda = (site?.detalhes as any)?.corTemplate?.fundo?.corBorda;
+        if (corBorda === '#f5f5f5') {
+            (site.detalhes as any).corTemplate.fundo.corBorda = '#000';
         }
         const fixedSite = fixSiteColors(site);
         cacheSite(cacheKey, fixedSite, 60, storage);

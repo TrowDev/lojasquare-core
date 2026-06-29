@@ -200,9 +200,7 @@
         "stack-utils": "^2.0.6",
         "string-length": "^4.0.2",
         "string-width": "^5.1.2",
-        "string-width-cjs": "^4.2.3",
         "strip-ansi": "^7.1.2",
-        "strip-ansi-cjs": "^6.0.1",
         "strip-bom": "^4.0.0",
         "strip-final-newline": "^2.0.0",
         "strip-json-comments": "^3.1.1",
@@ -223,7 +221,6 @@
         "which": "^2.0.2",
         "wordwrap": "^1.0.0",
         "wrap-ansi": "^8.1.0",
-        "wrap-ansi-cjs": "^7.0.0",
         "wrappy": "^1.0.2",
         "write-file-atomic": "^5.0.1",
         "y18n": "^5.0.8",
@@ -239,5 +236,6 @@
     "bugs": {
         "url": "https://github.com/TrowDev/lojasquare-core/issues"
     },
-    "homepage": "https://github.com/TrowDev/lojasquare-core#readme"
+    "homepage": "https://github.com/TrowDev/lojasquare-core#readme",
+    "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
