@@ -12,6 +12,13 @@ Operações no catálogo de produtos: filtros, ordenação, formatação de pre�
 
 ---
 
+## Observações de Display
+
+- **Item com `dias: 9999`** → item **permanente**. Exiba como "Permanente" em vez de "9999 dias"
+- **Descrição do item** vem em **HTML**. Renderize corretamente (não exiba tags). Opções: prévia com botão "Info/Detalhes" → modal ou página dedicada
+- **Categorias** agrupam itens por tipo (ex: Notebooks, Ebooks). Exiba com boas práticas de UI/UX para facilitar navegação
+- **Filtro de preço**: use `filterByPriceRange` para filtro avançado por faixa de preço
+
 ## Funções
 
 ### Formatação

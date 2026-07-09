@@ -20,7 +20,8 @@ Core library for LojaSquare frontends — business logic, API services, and util
 ---
 
 ## FAQ
-// TO BE DONE
+
+Dúvidas comuns sobre API Key, servidores, produtos, checkout, autenticação e mais: [FAQs.md](./FAQs.md)
 
 ---
 

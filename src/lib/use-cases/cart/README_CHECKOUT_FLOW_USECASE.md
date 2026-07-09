@@ -49,6 +49,19 @@ type PaymentAction = 'approved' | 'redirect' | 'pix';
 | `ret.img === false` | `'redirect'` |
 | `ret.img === true` | `'pix'` |
 
+**Response checkout (`PagamentoDTO`):**
+```json
+{
+    "code": "data:image/png;base64,...",
+    "urlPayment": "00020101021226810014br.gov.bcb.pix...",
+    "img": true
+}
+```
+
+**Regra de exibição:**
+- `img === true`: exibir popup com QR code (`code`). Abaixo, exibir `urlPayment` com botão **"Copiar"** para o usuário colar no banco
+- `img === false`: abrir nova guia com `urlPayment`
+
 ### getCopiaColaHtml
 
 Gera HTML para exibição do PIX "copia e cola" com progress bar.

@@ -49,7 +49,9 @@ Operações de autenticação como login, registro, gerenciamento de token JWT, 
 | `isLoggedIn` | `(storage?: StorageAdapter) => boolean` | True se tem token ou username |
 | `getPlayerDetails` | `(storage?: StorageAdapter) => { nome: string; clienteID: number; logado: boolean }` | Detalhes do jogador |
 
-### Headers
+#> **Regra de Authorization:** Token JWT deve ser usado **apenas** em endpoints `v1/clientes/*`. Demais chamadas continuam usando a **API Key** do site no header `Authorization`.
+
+## Headers
 
 | Função | Assinatura | Descrição |
 |--------|-----------|-----------|

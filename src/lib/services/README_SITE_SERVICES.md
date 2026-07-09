@@ -20,7 +20,11 @@ Identificação do site, gerenciamento de cache de informações do site (com TT
 |--------|-----------|-----------|
 | `identifySite` | `(hostname: string) => IdentificaSite` | Identifica site a partir do hostname (localhost, *.lojasquare.*, domínio personalizado) |
 
+> **Hostname em dev:** use o link fixo do site (ex: `https://trowcraft.lojasquare.net`). **Hostname em produção:** use `location.host` ou `window.location.hostname`.
+
 ### Cache
+
+Cache local obrigatório — viabiliza loading mais rápido e evita chamadas desnecessárias à API.
 
 | Função | Assinatura | Descrição |
 |--------|-----------|-----------|
@@ -48,19 +52,42 @@ Identificação do site, gerenciamento de cache de informações do site (com TT
 
 | Função | Assinatura | Descrição |
 |--------|-----------|-----------|
-| `loadSiteInfo` | `(hostname: string, storage?: StorageAdapter) => Promise<Site \| null>` | Carrega info do site (com cache automático de 60s) |
-| `loadMenu` | `() => Promise<Menu[]>` | Carrega menu do site |
+| `loadSiteInfo` | `(hostname: string, storage?: StorageAdapter) => Promise<Site \| null>` | Carrega info do site (com cache automático de 60s). Retorna também `detalhes.imgs` (logo, fundo, favicon), `detalhes.ips` (IP mascarado + porta), `nome` do site, `keyAPI` |
+| `loadMenu` | `() => Promise<Menu[]>` | Carrega menu do site — exibir na ordem `posicao`, com imagem `opcoes.img`, redirecionar para `opcoes.url`. Se `opcoes.newPag === true`, abrir em nova guia |
 | `queryServerStatusMTA` | `() => Promise<StatusServer \| null>` | Consulta status do servidor MTA |
 
 ---
+
+## Ordem de Carregamento
+
+1. **Carregar site primeiro** (`loadSiteInfo`) — dados do site contêm a `keyAPI`, necessária para todas as demais chamadas
+2. Obter API Key (`getApiKey()` ou `site.keyAPI`)
+3. Salvar cache local
+4. Carregar servidores, menus, produtos
+
+## Dados do Site (response `loadSiteInfo`)
+
+| Campo | Descrição |
+|-------|-----------|
+| `nome` | Nome do site |
+| `detalhes.imgs.logo` | URL do logotipo |
+| `detalhes.imgs.fundo` | URL da imagem de fundo do header |
+| `detalhes.imgs.favicon` | URL do favicon |
+| `detalhes.ips.mascarado` | IP do servidor (mascarado) |
+| `detalhes.ips.porta` | Porta do servidor |
+| `keyAPI` | Chave pública da API |
+
+Sugestão: exibir IP mascarado + porta na seção do header.
 
 ## Exemplo de Uso
 
 ```typescript
 import { SiteService } from '@lojasquare/core';
 
-// Carregar site (usa cache automaticamente)
+// Carregar site primeiro (usa cache automaticamente)
 const site = await SiteService.loadSiteInfo(location.host);
+const apiKey = SiteService.getApiKey(site); // guardar para chamadas seguintes
+
 if (SiteService.isSiteBlocked(site)) {
   alert('Site bloqueado ou expirado');
 }

@@ -40,6 +40,12 @@ function configureRepository(config: RepositoryConfig, client: HttpClient): void
 
 Deve ser chamada na inicialização da aplicação.
 
+**URL Base:** `https://api.lojasquare.net` (sem sufixo `/v1`)
+
+**Sobre `getAuthHeader`:**
+- Antes do login do usuário: retorne a **API Key** do site (obtida via `SiteService.getApiKey()` após `loadSite`)
+- Após login do usuário: para endpoints `v1/clientes/*` use token **JWT** (`Authorization: Bearer <token>`); para demais endpoints continue usando a **API Key**
+
 ### getRepositoryConfig
 
 ```typescript

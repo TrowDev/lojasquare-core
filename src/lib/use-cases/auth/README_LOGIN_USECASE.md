@@ -60,6 +60,20 @@ interface LoginUseCaseResult extends LoginResult {
 
 ---
 
+## Tratamento de Erros
+
+Erros da API de login devem ser exibidos como mensagem legível, nunca o JSON bruto.
+
+**Exemplo de erro:**
+```
+HTTP 400
+{"msg":"cliente_usuario_senha_invalidos","message":"Usuário ou Senha não encontrados."}
+```
+
+**Tratamento:** exiba `"Usuário ou Senha não encontrados."`
+
+O `result.msg` já contém a mensagem tratada — use-a diretamente na UI.
+
 ## Exemplo de Uso
 
 ```typescript

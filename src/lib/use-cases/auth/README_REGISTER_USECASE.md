@@ -65,6 +65,18 @@ interface RegisterUseCaseResult extends RegisterResult {
 
 ---
 
+## Tratamento de Erros
+
+Erros da API de cadastro devem ser exibidos como mensagem legível, nunca o JSON bruto.
+
+**Exemplo de erro:**
+```
+HTTP 400
+{"msg":"valor_numerico_invalido","ops":{"msg":"dt_nascimento_invalida","dtNascimento":"2000-08-13","timestamp":null}}
+```
+
+**Tratamento:** extraia `ops.msg` e exiba mensagem amigável (ex: `"Data de nascimento inválida"`).
+
 ## Exemplo de Uso
 
 ```typescript
