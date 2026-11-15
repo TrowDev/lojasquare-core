@@ -179,13 +179,13 @@ export async function executarCheckout(
         player: PlayerUserDetails;
         leuTermos: boolean;
     }
-): Promise<void> {
+): Promise<PagamentoDTO | undefined> {
     const { gateway, player, leuTermos } = params;
 
     // 1. Check player
     if (!player?.nome) {
         callbacks.showError('Ops...', 'Informe seu usuário no servidor.');
-        return;
+        return undefined;
     }
 
     // 2. Collect buyer data if gateway requires it
@@ -193,12 +193,12 @@ export async function executarCheckout(
 
     if (gateway?.pedirDadosComprador) {
         const values = await callbacks.showBuyerDataWizard(CHECKOUT_WIZARD_STEPS);
-        if (!values) return; // user cancelled
+        if (!values) return undefined; // user cancelled
 
         const clientData = parseClientDataFromArray(values, player.clienteID);
         if (!clientData) {
             callbacks.showError('Ops...', 'Dados incompletos.');
-            return;
+            return undefined;
         }
 
         // Validate client data (also validates player + terms)
@@ -214,7 +214,7 @@ export async function executarCheckout(
         );
         if (clientErrors.length > 0) {
             callbacks.showError('Ops...', clientErrors[0].error!);
-            return;
+            return undefined;
         }
 
         cliente = clientData;
@@ -238,7 +238,7 @@ export async function executarCheckout(
         const errorVariable = result?.paymentData?.message || result?.paymentData?.error || result.error || 'Erro genérico.';
         const errorMessage = `${PAYMENT_DEFAULT_MESSAGES.error}<hr><small>${errorVariable}</small>`;
         callbacks.showError('Ops...', errorMessage);
-        return;
+        return undefined;
     }
 
     // 4. Clear cart after successful payment
@@ -265,4 +265,6 @@ export async function executarCheckout(
             }
         });
     }
+
+    return result.paymentData;
 }

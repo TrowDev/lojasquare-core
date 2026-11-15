@@ -14,3 +14,6 @@ export * from './produto.model';
 
 // Cart models
 export * from './carrinho.model';
+
+// Transaction models
+export * from './transacao.model';

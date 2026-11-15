@@ -16,6 +16,9 @@ export * as ItensRepository from './itens.repository';
 // Carrinho repository
 export * as CarrinhoRepository from './carrinho.repository';
 
+// Transacoes repository
+export * as TransacoesRepository from './transacoes.repository';
+
 // Site repository
 export * as SiteRepository from './site.repository';
 

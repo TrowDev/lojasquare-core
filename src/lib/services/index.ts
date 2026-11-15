@@ -18,6 +18,9 @@ export * as AuthService from './auth.service';
 // Site service
 export * as SiteService from './site.service';
 
+// Transacoes service
+export * as TransacoesService from './transacoes.service';
+
 // Re-export individual functions for convenience
 export {
     GATEWAYS_SUPORTADOS, addProductToCart, buildCheckoutDTO, calculateCartTotal,
@@ -44,4 +47,7 @@ export {
     // Validation
     validateCheckoutClient, validateCouponFormat, validatePlayer
 } from './validation.service';
+
+// Transacoes
+export { consultarStatusTransacao } from './transacoes.service';
 

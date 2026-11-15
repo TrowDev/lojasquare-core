@@ -16,6 +16,7 @@ Use Repositories diretamente apenas quando precisar de chamadas HTTP puras sem l
 | ContentRepository | API de conteúdo estático | [README_CONTENT_REPOSITORY.md](./README_CONTENT_REPOSITORY.md) |
 | ItensRepository | API de produtos, servidores, categorias | [README_ITENS_REPOSITORY.md](./README_ITENS_REPOSITORY.md) |
 | SiteRepository | API de site, menu, status servidor | [README_SITE_REPOSITORY.md](./README_SITE_REPOSITORY.md) |
+| TransacoesRepository | API de status da transação por `cart_id` | [README_TRANSACOES_REPOSITORY.md](./README_TRANSACOES_REPOSITORY.md) |
 
 ## Convenções
 

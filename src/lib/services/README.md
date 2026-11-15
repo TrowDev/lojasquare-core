@@ -14,6 +14,7 @@ Use Services quando precisar de **operações de domínio atômicas**: formataç
 | CarrinhoService | Carrinho de compras, validações de produto, cálculos | 21 | [README_CARRINHO_SERVICES.md](./README_CARRINHO_SERVICES.md) |
 | ItensService | Catálogo de produtos, filtros, ordenação | 26 | [README_ITENS_SERVICES.md](./README_ITENS_SERVICES.md) |
 | SiteService | Configuração do site, cache, status do servidor | 13 | [README_SITE_SERVICES.md](./README_SITE_SERVICES.md) |
+| TransacoesService | Status público da compra por `cart_id` | 1 | [README_TRANSACOES_SERVICES.md](./README_TRANSACOES_SERVICES.md) |
 | ValidationService | Validações de dados de domínio | 5 | [README_VALIDATION_SERVICES.md](./README_VALIDATION_SERVICES.md) |
 
 ## Convenções

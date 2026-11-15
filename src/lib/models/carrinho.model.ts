@@ -59,6 +59,8 @@ export interface PagamentoDTO {
     autoActive?: boolean;
     error?: string;
     message?: string;
+    /** UUID do checkout (compras_historico.uuid) para consultar o status. */
+    cart_id?: string;
 }
 
 export interface CheckoutDTO {

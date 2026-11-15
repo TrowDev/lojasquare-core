@@ -30,8 +30,10 @@ async function executarCheckout(
     player: PlayerUserDetails;
     leuTermos: boolean;
   }
-): Promise<void>
+): Promise<PagamentoDTO | undefined>
 ```
+
+**Retorno:** `paymentData` do checkout (inclui `cart_id` para consultar o status) quando o pagamento é gerado; `undefined` quando o fluxo é interrompido ou falha.
 
 ### determinePaymentAction
 

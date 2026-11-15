@@ -54,7 +54,8 @@ export const API_ENDPOINTS = {
         listar: '/termos'
     },
     transacoes: {
-        hooks: '/transacoes/hooks'
+        hooks: '/transacoes/hooks',
+        statusCart: '/transacoes/status/'
     },
     auth: {
         baseURL: '/clientes',

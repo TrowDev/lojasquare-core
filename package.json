@@ -1,6 +1,6 @@
 {
     "name": "@lojasquare/core",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": "Core library for LojaSquare frontends - business logic, API services, and utilities",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",

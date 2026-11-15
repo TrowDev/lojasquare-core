@@ -137,6 +137,7 @@ describe('CheckoutUseCase', () => {
 
             const mockPaymentData = {
                 link: 'https://payment.link',
+                cart_id: 'uuid-historico',
             };
 
             jest.spyOn(ValidationService, 'validatePlayer').mockReturnValue({ valid: true });
@@ -153,6 +154,7 @@ describe('CheckoutUseCase', () => {
 
             expect(result.success).toBe(true);
             expect(result.paymentData).toEqual(mockPaymentData);
+            expect(result.paymentData?.cart_id).toBe('uuid-historico');
             expect(CarrinhoService.clearCart).toHaveBeenCalled();
         });
 
